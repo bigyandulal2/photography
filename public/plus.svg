@@ -1,0 +1,8 @@
+<svg id="Icons_Actions_ic-actions-add" data-name="Icons / Actions / ic-actions-add" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <rect id="Rectangle_125" data-name="Rectangle 125" width="32" height="32" fill="none"/>
+  <g id="ic-actions-add" transform="translate(3 3)">
+    <circle id="Ellipse_1" data-name="Ellipse 1" cx="13" cy="13" r="13" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="bevel" stroke-width="1.5"/>
+    <line id="Line_9" data-name="Line 9" x1="13.333" transform="translate(6.587 13.173)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="bevel" stroke-width="1.5"/>
+    <line id="Line_10" data-name="Line 10" y1="13.333" transform="translate(13.253 6.507)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="bevel" stroke-width="1.5"/>
+  </g>
+</svg>

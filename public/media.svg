@@ -1,0 +1,7 @@
+<svg id="Icons_Media_ic-media-play" data-name="Icons / Media / ic-media-play" xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90">
+  <rect id="Rectangle_300" data-name="Rectangle 300" width="90" height="90" fill="none"/>
+  <g id="ic-media-play" transform="translate(7.5 7.5)">
+    <path id="Path_238" data-name="Path 238" d="M9.12,8.016v35.55c0,.713.6,1.2,1.087.862l27.6-17.775a1.125,1.125,0,0,0,0-1.725L10.207,7.041C9.72,6.816,9.12,7.3,9.12,8.016Z" transform="translate(17.58 11.709)" fill="none" stroke="#f8f1f1" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill-rule="evenodd"/>
+    <circle id="Ellipse_67" data-name="Ellipse 67" cx="37.5" cy="37.5" r="37.5" transform="translate(0.5 0.5)" fill="none" stroke="#f8f1f1" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  </g>
+</svg>

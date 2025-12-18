@@ -1,0 +1,930 @@
+{
+	"info": {
+		"_postman_id": "f7b463c0-366d-4f92-bc1b-a237a0ac82b2",
+		"name": "ShreeYantra Backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "47411487",
+		"_collection_link": "https://anish-1e3d0c26-76538.postman.co/workspace/Anish-Silakar's-Workspace~76d4aca2-7cf6-4a80-8989-ac415936e76c/collection/47411276-f7b463c0-366d-4f92-bc1b-a237a0ac82b2?action=share&source=collection_link&creator=47411487"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "User Register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "ANish",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "anish@genesiswtech.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "password",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "1236560893",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{local_url}}/api/v1/auth/register"
+					},
+					"response": []
+				},
+				{
+					"name": "User Login ",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{anjana_token}}"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "shree@yopmail.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "password",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{local_url}}/api/v1/auth/login"
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Otp Code",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "shree@yopmail.com",
+									"type": "text"
+								},
+								{
+									"key": "otp",
+									"value": "199314",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{local_url}}/api/v1/auth/verify-otp"
+					},
+					"response": []
+				},
+				{
+					"name": "Reset Password to get Opt code",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "anish@genesiswtech.com",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{local_url}}/api/v1/auth/reset-password",
+						"description": "## Reset Password API\n\nThis endpoint allows users to initiate a password reset process by providing their registered email address and opt code will be send in given email address.\n\n### Request\n\n- **Method:** `POST`\n    \n- **Endpoint:** `{{local_url}}/api/v1/auth/reset-password`\n    \n- **Content-Type:** `application/x-www-form-urlencoded` or `multipart/form-data`\n    \n\n### Parameters\n\n- **email** (string, required): The email address associated with the user account for which the password reset is being requested.\n    \n\n### Expected Response\n\nUpon a successful request, the server will respond with a confirmation message indicating that the password reset instructions have been sent to the provided email address. The exact response format may vary but typically includes a status code and a message.\n\nMake sure to provide a valid email to ensure the reset instructions are sent successfully."
+					},
+					"response": []
+				},
+				{
+					"name": "Update password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "anish@genesiswtech.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "newPassword",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{local_url}}/api/v1/auth/update-password",
+						"description": "## Update Password API\n\nThis endpoint allows users to update their password by providing their registered email address and the new password.\n\n### Request\n\n- **Method:** `POST`\n    \n- **Endpoint:** `{{local_url}}/api/v1/auth/update-password`\n    \n- **Content-Type:** `application/x-www-form-urlencoded` or `multipart/form-data`\n    \n\n### Parameters\n\n- **email** (string, required): The email address associated with the user account for which the password is being updated.\n    \n- **password** (string, required): The new password that the user wishes to set for their account.\n    \n\n### Expected Response\n\nUpon a successful request, the server will respond with a confirmation message indicating that the password has been updated successfully. The response typically includes a status code and a message confirming the update.\n\n**Note:** Ensure that the new password meets any specified security requirements and that the email provided is valid and associated with an existing account to successfully update the password."
+					},
+					"response": []
+				},
+				{
+					"name": "Logout User",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "7|7EgwJXGiuFdbr81r7rE5tRTSbQAS1iw7dbUjFKjS13f51ef0"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"url": "{{local_url}}/api/v1/auth/logout"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Product & Categories",
+			"item": [
+				{
+					"name": "Search Product",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "category_id",
+									"value": "",
+									"type": "text"
+								},
+								{
+									"key": "sub_category_id",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "min_price",
+									"value": "100",
+									"type": "text"
+								},
+								{
+									"key": "max_price",
+									"value": "500",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{local_url}}/api/v1/search-products",
+						"description": "# 🔎 Search Products API\n\nThis endpoint allows users to search for products based on various criteria such as **category**, **sub-category**, and **price range**.\n\n---\n\n## 📤 Request Method\n\n**POST**\n\n---\n\n## 🔗 Endpoint\n\n---\n\n## 📥 Request Parameters (form-data)\n\nThe request body must be sent as **form-data** and may include the following parameters:\n\n| Parameter         | Type   | Required | Description |\n|------------------|--------|----------|-------------|\n| `category_id`     | Text   | Optional | The ID of the **main category**. When provided, returns products from subcategories under this category (`parent_id = category_id`). |\n| `sub_category_id` | Text   | Optional | The ID of the **sub-category**. Returns products directly under this subcategory. |\n| `min_price`       | Text   | Optional | Minimum price of products to include in the results. |\n| `max_price`       | Text   | Optional | Maximum price of products to include in the results. |\n\n> ⚠️ **At least one of `category_id` or `sub_category_id` must be provided.** If neither is included, the API will return an error.\n\n---\n\n## 🧠 Logic Behavior\n\n- ✅ **If `category_id` is provided:**\n  - Fetch all products from **subcategories** under the main category (`parent_id = category_id`).\n  - If `min_price` and/or `max_price` are provided, filter the results accordingly.\n\n- ✅ **If only `sub_category_id` is provided:**\n  - Fetch all products directly under the sub-category.\n  - If `min_price` and/or `max_price` are provided, filter the results accordingly.\n\n- ❌ **If neither `category_id` nor `sub_category_id` is provided:**\n  - API returns:\n    ```json\n    {\n      \"status\": 400,\n      \"message\": \"category_id or sub_category_id must be provided.\"\n    }\n    ```\n\n---\n\n## 📦 Example Requests\n\n### 🧪 Example 1: Search by Category with Price Range\n\n**POST** `{{local_url}}/api/v1/search-products`\n\n**form-data:**\n\n| Key         | Value |\n|-------------|-------|\n| category_id | 5     |\n| min_price   | 100   |\n| max_price   | 500   |\n\n---\n\n### 🧪 Example 2: Search by Sub-category Only\n\n**POST** `{{local_url}}/api/v1/search-products`\n\n**form-data:**\n\n| Key             | Value |\n|------------------|-------|\n| sub_category_id | 12    |\n\n---\n\n### 🧪 Example 3: Invalid Request (No category or sub-category)\n\n**POST** `{{local_url}}/api/v1/search-products`\n\n**form-data:**\n\n| Key       | Value |\n|-----------|-------|\n| min_price | 100   |\n| max_price | 500   |\n\n**Response:**\n```json\n{\n  \"status\": 400,\n  \"message\": \"category_id or sub_category_id must be provided.\"\n}\n\n{\n  \"status\": 200,\n  \"products\": [\n    {\n      \"id\": 101,\n      \"name\": \"Product A\",\n      \"price\": 250,\n      \"sub_category_id\": 12\n    },\n    {\n      \"id\": 102,\n      \"name\": \"Product B\",\n      \"price\": 300,\n      \"sub_category_id\": 12\n    }\n  ]\n}\n\n"
+					},
+					"response": []
+				},
+				{
+					"name": "Get List of Energisation",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": "{{local_url}}/api/v1/energisation",
+						"description": "# 🔎 Energisation API\n\nThis endpoint allows users to retrieve energisation data.\n\n---\n\n## 📤 Request Method\n\n**GET**\n\n---\n\n## 🔗 Endpoint\n\n`{{local_url}}/api/v1/energisation`\n\n---\n\n## 📥 Request Parameters (form-data)\n\nThe request body must be sent as **form-data** and may include the following parameters:\n\n| Parameter | Type | Required | Description |\n| --- | --- | --- | --- |\n| `category_id` | Text | Optional | The ID of the **main category**. When provided, returns products from subcategories under this category (`parent_id = category_id`). |\n| `sub_category_id` | Text | Optional | The ID of the **sub-category**. Returns products directly under this subcategory. |\n| `min_price` | Text | Optional | Minimum price of products to include in the results. |\n| `max_price` | Text | Optional | Maximum price of products to include in the results. |\n\n> ⚠️ **At least one of** **`category_id`** **or** **`sub_category_id`** **must be provided.** If neither is included, the API will return an error. \n  \n\n---\n\n## 📦 Expected Response\n\nOn a successful request, the API will return a list of products based on the provided parameters. The response will be in the following format:\n\n``` json\n{\n  \"status\": 200,\n  \"products\": [\n    {\n      \"id\": 101,\n      \"name\": \"Product A\",\n      \"price\": 250,\n      \"sub_category_id\": 12\n    },\n    {\n      \"id\": 102,\n      \"name\": \"Product B\",\n      \"price\": 300,\n      \"sub_category_id\": 12\n    }\n  ]\n}\n\n ```\n\nIn case of an error due to missing parameters, the API will respond with:\n\n``` json\n{\n  \"status\": 400,\n  \"message\": \"category_id or sub_category_id must be provided.\"\n}\n\n ```\n\n---\n\n## 🧠 Logic Behavior\n\n- ✅ **If** **`category_id`** **is provided:**\n    \n    - Fetch all products from **subcategories** under the main category (`parent_id = category_id`).\n        \n    - If `min_price` and/or `max_price` are provided, filter the results accordingly.\n        \n- ✅ **If only** **`sub_category_id`** **is provided:**\n    \n    - Fetch all products directly under the sub-category.\n        \n    - If `min_price` and/or `max_price` are provided, filter the results accordingly.\n        \n- ❌ **If neither** **`category_id`** **nor** **`sub_category_id`** **is provided:**\n    \n    - API returns an error message indicating that at least one of the parameters must be provided.\n        \n\n---\n\n## 📦 Example Requests\n\n### 🧪 Example 1: Search by Category with Price Range\n\n**GET** `{{local_url}}/api/v1/energisation`\n\n**form-data:**\n\n| Key | Value |\n| --- | --- |\n| category_id | 5 |\n| min_price | 100 |\n| max_price | 500 |\n\n---\n\n### 🧪 Example 2: Search by Sub-category Only\n\n**GET** `{{local_url}}/api/v1/energisation`\n\n**form-data:**\n\n| Key | Value |\n| --- | --- |\n| sub_category_id | 12 |\n\n---\n\n### 🧪 Example 3: Invalid Request (No category or sub-category)\n\n**GET** `{{local_url}}/api/v1/energisation`\n\n**form-data:**\n\n| Key | Value |\n| --- | --- |\n| min_price | 100 |\n| max_price | 500 |\n\n**Response:**\n\n``` json\n{\n  \"status\": 400,\n  \"message\": \"category_id or sub_category_id must be provided.\"\n}\n\n ```"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Products",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{anjana_token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "{{local_url}}/api/v1/products/ora-ayala",
+						"description": "# 🔎 Energisation API\n\nThis endpoint allows users to retrieve energisation data.\n\n---\n\n## 📤 Request Method\n\n**GET**\n\n---\n\n## 🔗 Endpoint\n\n`{{local_url}}/api/v1/energisation`\n\n---\n\n## 📥 Request Parameters (form-data)\n\nThe request body must be sent as **form-data** and may include the following parameters:\n\n| Parameter | Type | Required | Description |\n| --- | --- | --- | --- |\n| `category_id` | Text | Optional | The ID of the **main category**. When provided, returns products from subcategories under this category (`parent_id = category_id`). |\n| `sub_category_id` | Text | Optional | The ID of the **sub-category**. Returns products directly under this subcategory. |\n| `min_price` | Text | Optional | Minimum price of products to include in the results. |\n| `max_price` | Text | Optional | Maximum price of products to include in the results. |\n\n> ⚠️ **At least one of** **`category_id`** **or** **`sub_category_id`** **must be provided.** If neither is included, the API will return an error. \n  \n\n---\n\n## 📦 Expected Response\n\nOn a successful request, the API will return a list of products based on the provided parameters. The response will be in the following format:\n\n``` json\n{\n  \"status\": 200,\n  \"products\": [\n    {\n      \"id\": 101,\n      \"name\": \"Product A\",\n      \"price\": 250,\n      \"sub_category_id\": 12\n    },\n    {\n      \"id\": 102,\n      \"name\": \"Product B\",\n      \"price\": 300,\n      \"sub_category_id\": 12\n    }\n  ]\n}\n\n ```\n\nIn case of an error due to missing parameters, the API will respond with:\n\n``` json\n{\n  \"status\": 400,\n  \"message\": \"category_id or sub_category_id must be provided.\"\n}\n\n ```\n\n---\n\n## 🧠 Logic Behavior\n\n- ✅ **If** **`category_id`** **is provided:**\n    \n    - Fetch all products from **subcategories** under the main category (`parent_id = category_id`).\n        \n    - If `min_price` and/or `max_price` are provided, filter the results accordingly.\n        \n- ✅ **If only** **`sub_category_id`** **is provided:**\n    \n    - Fetch all products directly under the sub-category.\n        \n    - If `min_price` and/or `max_price` are provided, filter the results accordingly.\n        \n- ❌ **If neither** **`category_id`** **nor** **`sub_category_id`** **is provided:**\n    \n    - API returns an error message indicating that at least one of the parameters must be provided.\n        \n\n---\n\n## 📦 Example Requests\n\n### 🧪 Example 1: Search by Category with Price Range\n\n**GET** `{{local_url}}/api/v1/energisation`\n\n**form-data:**\n\n| Key | Value |\n| --- | --- |\n| category_id | 5 |\n| min_price | 100 |\n| max_price | 500 |\n\n---\n\n### 🧪 Example 2: Search by Sub-category Only\n\n**GET** `{{local_url}}/api/v1/energisation`\n\n**form-data:**\n\n| Key | Value |\n| --- | --- |\n| sub_category_id | 12 |\n\n---\n\n### 🧪 Example 3: Invalid Request (No category or sub-category)\n\n**GET** `{{local_url}}/api/v1/energisation`\n\n**form-data:**\n\n| Key | Value |\n| --- | --- |\n| min_price | 100 |\n| max_price | 500 |\n\n**Response:**\n\n``` json\n{\n  \"status\": 400,\n  \"message\": \"category_id or sub_category_id must be provided.\"\n}\n\n ```"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Products By Slug",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{anjana_token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "{{local_url}}/api/v1/products/ora-ayala",
+						"description": "# 🔎 Energisation API\n\nThis endpoint allows users to retrieve energisation data.\n\n---\n\n## 📤 Request Method\n\n**GET**\n\n---\n\n## 🔗 Endpoint\n\n`{{local_url}}/api/v1/energisation`\n\n---\n\n## 📥 Request Parameters (form-data)\n\nThe request body must be sent as **form-data** and may include the following parameters:\n\n| Parameter | Type | Required | Description |\n| --- | --- | --- | --- |\n| `category_id` | Text | Optional | The ID of the **main category**. When provided, returns products from subcategories under this category (`parent_id = category_id`). |\n| `sub_category_id` | Text | Optional | The ID of the **sub-category**. Returns products directly under this subcategory. |\n| `min_price` | Text | Optional | Minimum price of products to include in the results. |\n| `max_price` | Text | Optional | Maximum price of products to include in the results. |\n\n> ⚠️ **At least one of** **`category_id`** **or** **`sub_category_id`** **must be provided.** If neither is included, the API will return an error. \n  \n\n---\n\n## 📦 Expected Response\n\nOn a successful request, the API will return a list of products based on the provided parameters. The response will be in the following format:\n\n``` json\n{\n  \"status\": 200,\n  \"products\": [\n    {\n      \"id\": 101,\n      \"name\": \"Product A\",\n      \"price\": 250,\n      \"sub_category_id\": 12\n    },\n    {\n      \"id\": 102,\n      \"name\": \"Product B\",\n      \"price\": 300,\n      \"sub_category_id\": 12\n    }\n  ]\n}\n\n ```\n\nIn case of an error due to missing parameters, the API will respond with:\n\n``` json\n{\n  \"status\": 400,\n  \"message\": \"category_id or sub_category_id must be provided.\"\n}\n\n ```\n\n---\n\n## 🧠 Logic Behavior\n\n- ✅ **If** **`category_id`** **is provided:**\n    \n    - Fetch all products from **subcategories** under the main category (`parent_id = category_id`).\n        \n    - If `min_price` and/or `max_price` are provided, filter the results accordingly.\n        \n- ✅ **If only** **`sub_category_id`** **is provided:**\n    \n    - Fetch all products directly under the sub-category.\n        \n    - If `min_price` and/or `max_price` are provided, filter the results accordingly.\n        \n- ❌ **If neither** **`category_id`** **nor** **`sub_category_id`** **is provided:**\n    \n    - API returns an error message indicating that at least one of the parameters must be provided.\n        \n\n---\n\n## 📦 Example Requests\n\n### 🧪 Example 1: Search by Category with Price Range\n\n**GET** `{{local_url}}/api/v1/energisation`\n\n**form-data:**\n\n| Key | Value |\n| --- | --- |\n| category_id | 5 |\n| min_price | 100 |\n| max_price | 500 |\n\n---\n\n### 🧪 Example 2: Search by Sub-category Only\n\n**GET** `{{local_url}}/api/v1/energisation`\n\n**form-data:**\n\n| Key | Value |\n| --- | --- |\n| sub_category_id | 12 |\n\n---\n\n### 🧪 Example 3: Invalid Request (No category or sub-category)\n\n**GET** `{{local_url}}/api/v1/energisation`\n\n**form-data:**\n\n| Key | Value |\n| --- | --- |\n| min_price | 100 |\n| max_price | 500 |\n\n**Response:**\n\n``` json\n{\n  \"status\": 400,\n  \"message\": \"category_id or sub_category_id must be provided.\"\n}\n\n ```"
+					},
+					"response": []
+				},
+				{
+					"name": "Advance Product Search",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "{{local_url}}/api/v1/advance-search/{search}",
+						"description": "## Advance Search API\n\nThis endpoint allows users to perform an advanced search for products. The request is sent via HTTP GET to the `/api/v1/advance-search/{search}` endpoint.\n\n### Request Parameters\n\nThe request requires the following parameter in the URL:\n\n- **search** (string, required): A string that represents the search criteria for the product. This parameter is essential for determining the nature of the search.\n    \n\n### Expected Response\n\nThe response will contain the results of the advanced search based on the entered search keyword and will return an array of matching products. The structure of the response may include:\n\n- **Search results**: An array of products that match the search criteria.\n    \n- **Status**: Indicates the success or failure of the search operation.\n    \n- **Messages**: Any relevant messages or errors related to the search operation.\n    \n- If Auth token is provided the in each product response object you will get  **isInWishlist true or false .** If not logged you will not get it.  \n      \n    \n\n### Notes\n\n- Ensure that the `search` parameter is correctly specified to get accurate search results.\n    \n- This endpoint is designed for advanced search functionalities and may return a large dataset depending on the search criteria.\n    \n- Handle the response appropriately in your application to provide a seamless user experience.\n    \n\nMake sure to test the endpoint with various search keywords to evaluate its effectiveness in retrieving relevant product information."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Categories",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{anjana_token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "{{local_url}}/api/v1/categories"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Categories By Slug",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{anjana_token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "{{local_url}}/api/v1/categories/rudrakshya-RcAki"
+					},
+					"response": []
+				},
+				{
+					"name": "Product Review",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{anjana_token}}"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "product_id",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "user_id",
+									"value": "",
+									"type": "text"
+								},
+								{
+									"key": "reviewer_name",
+									"value": "thsis sis test des",
+									"type": "text"
+								},
+								{
+									"key": "reviewer_image",
+									"type": "file",
+									"src": "/C:/Users/BELL/Downloads/matashree/int3.jpg"
+								},
+								{
+									"key": "images[]",
+									"type": "file",
+									"src": [
+										"/home/genesisteam/Pictures/Screenshot from 2025-07-09 12-22-18.png",
+										"/home/genesisteam/Pictures/Screenshot from 2025-07-08 10-32-47.png",
+										"/home/genesisteam/Pictures/Screenshot from 2025-06-25 15-19-56.png",
+										"/home/genesisteam/Pictures/Screenshot from 2025-06-25 15-18-42.png",
+										"/home/genesisteam/Pictures/Screenshot from 2025-06-18 12-20-48.png"
+									]
+								},
+								{
+									"key": "status",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "fdgdgdfg",
+									"type": "text"
+								},
+								{
+									"key": "destination",
+									"value": "dfgdfg",
+									"type": "text"
+								},
+								{
+									"key": "rating",
+									"value": "5",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{local_url}}/api/v1/product-reviews"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "HomePage and Headers",
+			"item": [
+				{
+					"name": "Get Homepage Data",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{anjana_token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "{{local_url}}/api/v1/homepage"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Header Data",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{anjana_token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "{{local_url}}/api/v1/header"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Cart",
+			"item": [
+				{
+					"name": "getCart",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{anjana_token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "{{local_url}}/api/v1/cart"
+					},
+					"response": []
+				},
+				{
+					"name": "addToCart",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{anjana_token}}"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{local_url}}/api/v1/cart/add?product_id=1&quantity=1",
+							"host": [
+								"{{local_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"cart",
+								"add"
+							],
+							"query": [
+								{
+									"key": "product_id",
+									"value": "1"
+								},
+								{
+									"key": "quantity",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Wishlist",
+			"item": [
+				{
+					"name": "Add Wishlist Product",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "product_id",
+									"value": "8",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{url}}/api/v1/add-remove-favorite-product",
+						"description": "### Add Or Remove Favorite Product\n\nThis endpoint allows users to add a specified product to their list of favorite products. By sending a request to this endpoint, users can easily mark products they love for quick access in the future.\n\n#### Request Format\n\n- **Method**: POST\n    \n- **Endpoint**: `{{url}}/api/v1/add-favorite-product`\n    \n\n#### Request Body\n\nThe request must include the following parameters in the form-data format:\n\n- **product_id** (string): The unique identifier of the product that the user wishes to add to their favorites.\n    \n\n#### Response Structure\n\nThe response from this endpoint will typically include a confirmation of the action taken, along with any relevant details about the product that was added to the favorites list. The exact structure of the response body may vary, but it generally includes:\n\n- A success message indicating that the product has been successfully added to favorites.\n    \n- The product details, such as the product ID and any other relevant information.\n    \n\nEnsure that the `product_id` is valid and corresponds to an existing product in the database to avoid errors in the response."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Wishlist Product",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "{{url}}/api/v1/favorite-products",
+						"description": "### Get Favorite Products\n\nThis endpoint allows users to retrieve their list of favorite products. By sending a request to this endpoint, users can easily access the products they have previously marked as favorites for quick reference.\n\n#### Request Format\n\n- **Method**: GET\n    \n- **Endpoint**: `{{url}}/api/v1/favorite-products`\n    \n\n#### Request Headers\n\n- **Authorization** (string): Required. This should contain the user's authentication token to access their favorite products.\n    \n\n#### Response Structure\n\nThe response from this endpoint will typically include a list of favorite products associated with the authenticated user. The structure of the response body generally includes:\n\n- An array of favorite products, where each product object contains:\n    \n    - **product_id** (string): The unique identifier of the product.\n        \n    - **product_name** (string): The name of the product.\n        \n    - **product_image** (string): A URL to the product image.\n        \n    - **product_price** (number): The price of the product.\n        \n- A success message indicating that the favorite products have been successfully retrieved.\n    \n\nEnsure that the user is authenticated and has the necessary permissions to access their favorite products to avoid errors in the response."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Statics Pages",
+			"item": [
+				{
+					"name": "Get Statics Page By Slug",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": "{{url}}/api/v1/static-page/{slug}",
+						"description": "## Get Static Page by Slug\n\nThis endpoint retrieves a static page based on the provided slug. The slug is a unique identifier for the page you wish to access.\n\n### Request Parameters\n\n- `slug` (path parameter): A string that represents the unique identifier of the static page. This parameter is required and should be included in the URL path.\n    \n\n### Expected Response\n\nOn a successful request, the API will return a JSON object containing the details of the static page. The response will typically include:\n\n- `title`: The title of the static page.\n    \n- `content`: The main content of the static page.\n    \n- `meta`: Additional metadata related to the static page, such as SEO information.\n    \n\n### Notes\n\n- Ensure that the slug provided in the request is valid and corresponds to an existing static page.\n    \n- The response may vary based on the content of the static page."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Cart",
+			"item": [
+				{
+					"name": "Add To Cart",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "product_id",
+									"value": "8",
+									"type": "text"
+								},
+								{
+									"key": "product_map_design_id",
+									"value": "19",
+									"type": "text"
+								},
+								{
+									"key": "product_map_attribute_id",
+									"value": "30",
+									"type": "text"
+								},
+								{
+									"key": "energisations_id",
+									"value": "",
+									"type": "text"
+								},
+								{
+									"key": "quantity",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{url}}/api/v1/add-to-cart",
+						"description": "## Add to Cart API\n\nThis endpoint allows users to add a specified product to their shopping cart. It requires several parameters to identify the product and its attributes, as well as the desired quantity.\n\n### Request Format\n\n**Method:** POST  \n**Endpoint:** `{{url}}/api/v1/add-to-cart`\n\n#### Request Body\n\nThe request body must be sent in `form-data` format and should include the following parameters:\n\n- **product_id** (string): The unique identifier for the product being added to the cart.\n    \n- **product_map_design_id** (string): The identifier for the design associated with the product.\n    \n- **product_map_attribute_id** (string): The identifier for any specific attributes related to the product.\n    \n- **energisations_id** (string): The identifier for the energisation options for the product.\n    \n- **quantity** (string): The number of units of the product to be added to the cart.\n    \n\n### Response Structure\n\nUpon a successful request, the server will respond with a structured JSON object indicating the result of the operation. The exact structure of the response may vary, but it typically includes confirmation of the action taken and may include details about the updated cart state.\n\nEnsure that all required fields are included in the request to avoid errors and to successfully add the product to the cart."
+					},
+					"response": []
+				},
+				{
+					"name": "Update To Cart",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "product_id",
+									"value": "8",
+									"type": "text"
+								},
+								{
+									"key": "product_map_design_id",
+									"value": "19",
+									"type": "text"
+								},
+								{
+									"key": "product_map_attribute_id",
+									"value": "30",
+									"type": "text"
+								},
+								{
+									"key": "energisations_id",
+									"value": "",
+									"type": "text"
+								},
+								{
+									"key": "quantity",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "id",
+									"value": "1",
+									"description": "cart id",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{url}}/api/v1/update-cart-item",
+						"description": "## Update Cart Item API\n\nThis endpoint allows users to update the details of a specific item in their shopping cart. It requires several parameters to identify the product, its attributes, and the desired quantity to be updated.\n\n### Request Format\n\n**Method:** POST  \n**Endpoint:** `{{url}}/api/v1/update-cart-item`\n\n#### Request Headers\n\n- **Content-Type:** `multipart/form-data`  \n    Ensure that the request body is formatted correctly as `form-data`.\n    \n\n#### Request Body\n\nThe request body must be sent in `form-data` format and should include the following parameters:\n\n- **product_id** (string): The unique identifier for the product being updated in the cart.\n    \n- **product_map_design_id** (string): The identifier for the design associated with the product.\n    \n- **product_map_attribute_id** (string): The identifier for any specific attributes related to the product.\n    \n- **energisations_id** (string): The identifier for the energisation options for the product.\n    \n- **quantity** (string): The number of units of the product to be updated in the cart.\n    \n- **id** (string): The cart id that identifies which cart item is being updated.\n    \n\n### Response Structure\n\nUpon a successful request, the server will respond with a structured JSON object indicating the result of the operation. The response typically includes:\n\n- Confirmation of the action taken (e.g., success message).\n    \n- Updated details about the cart state, which may include the current items and their quantities.\n    \n\nEnsure that all required fields are included in the request to avoid errors and to successfully update the product in the cart."
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Card Data",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "{{url}}/api/v1/cart",
+						"description": "## Update Cart Item API\n\nThis endpoint allows users to update the details of a specific item in their shopping cart. It requires several parameters to identify the product, its attributes, and the desired quantity to be updated.\n\n### Request Format\n\n**Method:** GET  \n**Endpoint:** `{{url}}/api/v1/cart`\n\n#### Request Headers\n\n- **Content-Type:** `multipart/form-data`  \n    Ensure that the request body is formatted correctly as `form-data`.\n    \n\n#### Request Body\n\nThe request body must be sent in `form-data` format and should include the following parameters:\n\n- **product_id** (string): The unique identifier for the product being updated in the cart.\n    \n- **product_map_design_id** (string): The identifier for the design associated with the product.\n    \n- **product_map_attribute_id** (string): The identifier for any specific attributes related to the product.\n    \n- **energisations_id** (string): The identifier for the energisation options for the product.\n    \n- **quantity** (string): The number of units of the product to be updated in the cart.\n    \n- **id** (string): The cart id that identifies which cart item is being updated.\n    \n\n### Response Structure\n\nUpon a successful request, the server will respond with a structured JSON object indicating the result of the operation. The response typically includes:\n\n- Confirmation of the action taken (e.g., success message).\n    \n- Updated details about the cart state, which may include the current items and their quantities.\n    \n\n### Notes\n\nEnsure that all required fields are included in the request to avoid errors and to successfully update the product in the cart. This API is crucial for managing the items in the user's shopping cart effectively."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Cart by Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": "{{url}}/api/v1/remove-from-cart/{id}",
+						"description": "## Remove Item from Cart\n\nThis endpoint allows users to remove an item from their shopping cart.\n\n### Request Method\n\n`DELETE`\n\n### Endpoint\n\n`{{url}}/api/v1/remove-from-cart/{id}`\n\n### Request Parameters\n\n- **id** (path parameter): The unique identifier of the item to be removed from the cart. This is a required parameter.\n    \n\n### Expected Response Format\n\nUpon successful deletion of the item, the server will respond with a confirmation message indicating that the item has been removed from the cart. The response will typically include a status code indicating the success of the operation.\n\n### Response Codes\n\n- **200 OK**: Item successfully removed from the cart.\n    \n- **404 Not Found**: The specified item ID does not exist in the cart.\n    \n- **400 Bad Request**: Invalid request parameters.\n    \n\nEnsure to replace `{id}` with the actual item ID you wish to remove when making the request."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Order And Checkout",
+			"item": [
+				{
+					"name": "Order Checkout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "4|lRx6m9ptcX2MYVap0kbs89yWtEVEFBHjSmGldniX06d84eb7"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "promocode_id",
+									"value": "",
+									"type": "text"
+								},
+								{
+									"key": "discount",
+									"value": "",
+									"type": "text"
+								},
+								{
+									"key": "total_amount",
+									"value": "1000",
+									"type": "text"
+								},
+								{
+									"key": "full_name",
+									"value": "Anish Silakar",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "anish@genesiswtech.com",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "9840000000",
+									"type": "text"
+								},
+								{
+									"key": "notes",
+									"value": "Test Note is here",
+									"type": "text"
+								},
+								{
+									"key": "order_items",
+									"value": "[\n    {\n        \"product_id\": 8,\n        \"product_map_design_id\": 21,\n        \"product_map_attribute_id\": null,\n        \"energisations_id\" : 2,\n        \"quantity\" : 1,\n        \"price\" : 100\n    },\n    {\n        \"product_id\": 8,\n        \"product_map_design_id\": 21,\n        \"product_map_attribute_id\": 30,\n        \"energisations_id\" : 2,\n        \"quantity\" : 1,\n        \"price\" : 100\n    }\n]",
+									"type": "text"
+								},
+								{
+									"key": "country",
+									"value": "Nepal",
+									"type": "text"
+								},
+								{
+									"key": "address",
+									"value": "Kalanki-14, Kathmandu, Near Malpot",
+									"type": "text"
+								},
+								{
+									"key": "type",
+									"value": "cod",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{local_url}}/api/v1/checkout",
+						"description": "## Checkout API\n\nThis endpoint processes a checkout request for an order. It accepts various parameters related to the order and customer details, and it is expected to return a confirmation of the order along with any applicable discounts.\n\n### HTTP Method\n\n`POST`\n\n### Endpoint\n\n`{{url}}/api/v1/checkout`\n\n### Request Parameters\n\nThe request body must be sent as `form-data` and should include the following parameters:\n\n- **promocode_id** (string): The ID of the promotional code applied to the order.\n    \n- **discount** (string): The discount amount applied to the total order.\n    \n- **total_amount** (string): The total amount for the order after any discounts.\n    \n- **full_name** (string): The full name of the customer placing the order.\n    \n- **email** (string): The email address of the customer.\n    \n- **phone** (string): The contact phone number of the customer.\n    \n- **notes** (string): Any additional notes or instructions from the customer.\n    \n- **order_items** (json): A description of the items included in the order.\n    \n    - sample :  \n        \\[  \n        {  \n        \"product_id\": 8,  \n        \"product_map_design_id\": 21,  \n        \"product_map_attribute_id\": null,  \n        \"energisations_id\" : 2,  \n        \"quantity\" : 1,  \n        \"price\" : 100  \n        },  \n        {  \n        \"product_id\": 8,  \n        \"product_map_design_id\": 21,  \n        \"product_map_attribute_id\": 30,  \n        \"energisations_id\" : 2,  \n        \"quantity\" : 1,  \n        \"price\" : 100  \n        }  \n        \\]\n        \n- **country** (string): The country where the order will be shipped.\n    \n- **address** (string): The shipping address for the order.\n    \n- **type** (string): The type of order being placed.\n    \n\n### Expected Response Format\n\nThe response will typically include a confirmation of the order, detailing the order ID, status, and any applied discounts. The exact structure of the response may vary based on the implementation.\n\nEnsure that all required fields are filled out correctly to avoid errors during the checkout process."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Logged In User Orders",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "{{url}}/api/v1/get-order",
+						"description": "## Get Order API\n\nThis endpoint retrieves the details of a specific order based on the provided order ID. It is intended for use by customers or administrators to view order information, including status and items.\n\n### HTTP Method\n\n`GET`\n\n### Endpoint\n\n`{{url}}/api/v1/get-order`\n\n### Request Parameters\n\nThe request must include the following query parameters:\n\n- **order_id** (string): The unique identifier for the order that you wish to retrieve.\n    \n\n### Expected Response Format\n\nThe response will typically include the details of the order, such as:\n\n- **order_id** (string): The unique identifier for the order.\n    \n- **status** (string): The current status of the order (e.g., pending, shipped, completed).\n    \n- **total_amount** (string): The total amount charged for the order.\n    \n- **discount** (string): Any discounts applied to the order.\n    \n- **order_items** (json): A list of items included in the order, with details such as product ID, quantity, and price.\n    \n\nEnsure that the `order_id` is provided correctly to retrieve the desired order information."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Footer Setting",
+			"item": [
+				{
+					"name": "Get Footer Setting",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{url}}/api/v1/footerSetting",
+						"description": "### Endpoint: Get Footer Settings\n\nThis endpoint retrieves the current footer settings for the application.\n\n#### Request Parameters\n\nThis is a **GET** request and does not require any additional parameters in the request body. The request is made to the following URL:\n\n```\nGET {{url}}/api/v1/footerSetting\n\n ```\n\n#### Expected Response\n\nOn a successful request, the API will return a JSON object containing the footer settings. The structure of the response will typically include keys that represent various settings related to the footer, such as visibility, content, and links.\n\n#### Notes\n\n- Ensure that you have the necessary permissions to access this endpoint.\n    \n- The response will provide the current configuration of the footer, which can be used to verify or update the footer settings in the application."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Faqs",
+			"item": [
+				{
+					"name": "Get Faqs Data",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{ur}}/api/v1/faqs",
+						"description": "## API Endpoint: Retrieve FAQs\n\n### Description\n\nThis endpoint allows users to retrieve a list of frequently asked questions (FAQs) from the system. It is useful for applications that need to display common queries and their answers to users, enhancing user experience by providing readily available information.\n\n### Request Method\n\n- **GET**\n    \n\n### Request Parameters\n\nThis endpoint does not require any input parameters. It is a simple request to fetch all available FAQs.\n\n### Response Structure\n\nThe response will contain a JSON object with the following structure:\n\n- **faqs**: An array of FAQ objects, each containing:\n    \n    - **id**: A unique identifier for the FAQ.\n        \n    - **question**: The text of the frequently asked question.\n        \n    - **answer**: The detailed response to the FAQ.\n        \n\n### Example Response\n\n``` json\n{\n  \"faqs\": [\n    {\n      \"id\": \"1\",\n      \"question\": \"What is the return policy?\",\n      \"answer\": \"You can return items within 30 days of purchase.\"\n    },\n    {\n      \"id\": \"2\",\n      \"question\": \"How do I track my order?\",\n      \"answer\": \"You can track your order using the tracking link sent to your email.\"\n    }\n  ]\n}\n\n ```\n\n### Notes\n\n- Ensure that your application handles the response appropriately, particularly when the FAQs array is empty.\n    \n- This endpoint is ideal for populating FAQ sections in user interfaces."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Currency Rates",
+			"item": [
+				{
+					"name": "get rates",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{url}}/api/v1/currency-rates",
+						"description": "## Currency Rates API\n\nThis endpoint retrieves the current exchange rates for various currencies. It is a `GET` request, which means it does not require any request body parameters.\n\n### Request Parameters\n\nNo additional parameters are required for this request. Simply send a request to the endpoint to receive the current currency rates.\n\n### Expected Response\n\nThe response will include a JSON object containing the latest currency rates. The structure of the response typically includes:\n\n- **baseCurrency**: The currency against which the rates are measured.\n    \n- **rates**: An object containing currency codes as keys and their corresponding exchange rates as values.\n    \n\n### Notes\n\n- Ensure that you have the necessary permissions to access this endpoint.\n    \n- The rates provided are subject to change and should be verified for accuracy before any financial transactions.\n    \n- This endpoint does not require authentication.\n    \n\nUse this endpoint to stay updated with the latest currency exchange rates."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Contact Us",
+			"item": [
+				{
+					"name": "Contact Us",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Anish",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "anish@genesiswtech.com",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "+977-9840000000",
+									"type": "text"
+								},
+								{
+									"key": "message",
+									"value": "This is test",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{url}}/api/v1/contact-us",
+						"description": "## Contact Us API\n\nThis endpoint allows users to submit their contact information and a message for inquiries or support.\n\n### Request Parameters\n\nThe following parameters are required in the request body:\n\n- **name** (string): The name of the user submitting the contact form.\n    \n- **email** (string): The email address of the user for correspondence.\n    \n- **phone** (string): The user's phone number for contact.\n    \n- **message** (string): The message or inquiry the user wishes to send.\n    \n\n### Expected Response\n\nUpon a successful request, the API will return a response indicating the status of the submission. The response typically includes a success message and may contain additional information about the processing of the request.\n\n### Notes\n\n- Ensure that all parameters are included in the request to avoid errors.\n    \n- Validations may be in place for the email format and required fields.\n    \n- This endpoint is primarily used for user inquiries and support requests."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Blog",
+			"item": [
+				{
+					"name": "Get Blogs",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Anish",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "anish@genesiswtech.com",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "+977-9840000000",
+									"type": "text"
+								},
+								{
+									"key": "message",
+									"value": "This is test",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{url}}/api/v1/blogs",
+						"description": "## Contact Us API\n\nThis endpoint allows users to submit their contact information and a message for inquiries or support.\n\n### Request Parameters\n\nThe following parameters are required in the request body:\n\n- **name** (string): The name of the user submitting the contact form.\n    \n- **email** (string): The email address of the user for correspondence.\n    \n- **phone** (string): The user's phone number for contact.\n    \n- **message** (string): The message or inquiry the user wishes to send.\n    \n\n### Expected Response\n\nUpon a successful request, the API will return a response indicating the status of the submission. The response typically includes a success message and may contain additional information about the processing of the request.\n\n### Notes\n\n- Ensure that all parameters are included in the request to avoid errors.\n    \n- Validations may be in place for the email format and required fields.\n    \n- This endpoint is primarily used for user inquiries and support requests."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Blog by Slug",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Anish",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "anish@genesiswtech.com",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "+977-9840000000",
+									"type": "text"
+								},
+								{
+									"key": "message",
+									"value": "This is test",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{url}}/api/v1/blogs/fuga-cumque-libero"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

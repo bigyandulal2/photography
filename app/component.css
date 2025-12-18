@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer utilities{
+    .center-flex {
+        @apply flex items-center justify-center;
+      }
+      .flex-center-between {
+        @apply flex justify-between items-center;
+      }
+     .btn{
+       @apply  rounded-[1000px] transition-colors duration-300 cursor-pointer;
+     }
+     .input-default{
+      @apply border border-[#5858588c] p-2  outline-none;
+     }
+    
+    }
+
+    @layer components {
+      .btn-primary {
+        @apply bg-primary hover:bg-red-700 text-white uppercase px-8 py-2;
+      }
+      .btn-secondary{
+         @apply text-white border-2 border-white py-1 px-4 md:py-2 rounded-full text-sm hover:bg-primary hover:border-red-600 ;
+      }
+    }
+    

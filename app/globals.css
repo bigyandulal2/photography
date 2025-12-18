@@ -1,0 +1,59 @@
+@import url("https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800;900&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+   font-family: "Mulish", sans-serif;
+ }
+html,body{
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+   scroll-behavior: smooth;
+
+}
+/* Webkit Browsers: Chrome, Edge, Safari */
+::-webkit-scrollbar {
+   width: 3px;    /* vertical scrollbar width */
+   height: 8px;   /* horizontal scrollbar height */
+ }
+ 
+ ::-webkit-scrollbar-track {
+   background: transparent; /* track background */
+ }
+ 
+ ::-webkit-scrollbar-thumb {
+   background-color: rgba(0, 0, 0, 0.5); /* thumb color */
+   border-radius: 10px;
+   border: 3px solid transparent; /* optional spacing around thumb */
+ }
+ 
+ /* Firefox */
+ * {
+   scrollbar-width: thin; /* can also be "auto" */
+   scrollbar-color: rgba(0,0,0,0.5) transparent; /* thumb and track */
+ }
+ /* clipstock image */
+ .free-stock-image {
+  background: #000 url("../public/background-grid.png") 0 0 no-repeat;
+  background-size: 100%;
+  
+  clip-path: polygon(100% 1%, 0px 20.98%, 0px 99.35%, 99.7% 83.11%);
+}
+/* signup form */
+.sign-up {
+  background: url("../public/signup-img.png") 0 0 no-repeat;
+  padding: 100px 0;
+  text-align: center;
+  background-size: cover;
+}
+/* footer links */
+.footer-logo img {
+  filter: brightness(0) invert(1);
+  -webkit-filter: brightness(0) invert(1);
+  width: 130px;
+}
+#terms-conditions{
+  accent-color: red !important;
+}
